@@ -1,0 +1,15 @@
+/adflow-adview
+  ├── package.json              # Workspaces NPM (shared, database, backend, worker, adview, adflow)
+  ├── .gitignore                # Protege .env, chaves, node_modules e dist
+  ├── .env.example              # Modelo sem segredos reais
+  ├── docker-compose.yml        # Orquestração completa VPS/Docker (Postgres + Backend + Worker + 2 sites)
+  ├── render.yaml               # Blueprint Render (API + Worker 24h + Postgres + ADVIEW + ADFLOW)
+  ├── fly.worker.toml           # Configuração dedicada para Fly.io Worker 24h
+  ├── railway.json              # Configuração Railway
+  ├── /shared                   # Contratos TypeScript compartilhados entre todos os serviços
+  ├── /database                 # Schema SQL real, migrações e bootstrap seguro
+  ├── /backend                  # API REST compartilhada (ADVIEW <-> PostgreSQL <-> ADFLOW)
+  ├── /worker                   # Motor 24h independente executando os 100 Agentes Operacionais
+  ├── /adview                   # Site 1: Plataforma pública de publicidade Monetag (Entrega 2)
+  ├── /adflow                   # Site 2: Central administrativa SaaS (Entrega 2)
+  └── /documentation            # Documentação técnica, API e deploy (Entrega 2)
